@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "placeholder_geometry": true,
+  "units": "meters",
+  "coordinate_system": {
+    "origin": "room center at floor level",
+    "x_axis": "east",
+    "y_axis": "up",
+    "z_axis": "south"
+  },
+  "room_size": [
+    5.7404,
+    5.7404,
+    3.3528
+  ],
+  "speaker_order_note": "Placeholder channel order: north wall, east wall, south wall, west wall, then ceiling row-major. Confirm/change channel mapping against the channel sweep before relying on spatial positions.",
+  "speakers": [
+    {
+      "channel": 0,
+      "id": "north_01",
+      "position": [
+        -2.3702,
+        1.1176,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 1,
+      "id": "north_02",
+      "position": [
+        -1.7776,
+        2.286,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 2,
+      "id": "north_03",
+      "position": [
+        -1.1851,
+        1.1176,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 3,
+      "id": "north_04",
+      "position": [
+        -0.5925,
+        2.286,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 4,
+      "id": "north_05",
+      "position": [
+        0.0,
+        1.1176,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 5,
+      "id": "north_06",
+      "position": [
+        0.5925,
+        2.286,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 6,
+      "id": "north_07",
+      "position": [
+        1.1851,
+        1.1176,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 7,
+      "id": "north_08",
+      "position": [
+        1.7776,
+        2.286,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 8,
+      "id": "north_09",
+      "position": [
+        2.3702,
+        1.1176,
+        -2.8702
+      ],
+      "zone": "wall",
+      "wall": "north"
+    },
+    {
+      "channel": 9,
+      "id": "east_01",
+      "position": [
+        2.8702,
+        1.1176,
+        -2.3702
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 10,
+      "id": "east_02",
+      "position": [
+        2.8702,
+        2.286,
+        -1.7776
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 11,
+      "id": "east_03",
+      "position": [
+        2.8702,
+        1.1176,
+        -1.1851
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 12,
+      "id": "east_04",
+      "position": [
+        2.8702,
+        2.286,
+        -0.5925
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 13,
+      "id": "east_05",
+      "position": [
+        2.8702,
+        1.1176,
+        0.0
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 14,
+      "id": "east_06",
+      "position": [
+        2.8702,
+        2.286,
+        0.5925
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 15,
+      "id": "east_07",
+      "position": [
+        2.8702,
+        1.1176,
+        1.1851
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 16,
+      "id": "east_08",
+      "position": [
+        2.8702,
+        2.286,
+        1.7776
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 17,
+      "id": "east_09",
+      "position": [
+        2.8702,
+        1.1176,
+        2.3702
+      ],
+      "zone": "wall",
+      "wall": "east"
+    },
+    {
+      "channel": 18,
+      "id": "south_01",
+      "position": [
+        2.3702,
+        1.1176,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 19,
+      "id": "south_02",
+      "position": [
+        1.693,
+        2.286,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 20,
+      "id": "south_03",
+      "position": [
+        1.0158,
+        1.1176,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 21,
+      "id": "south_04",
+      "position": [
+        0.3386,
+        2.286,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 22,
+      "id": "south_05",
+      "position": [
+        -0.3386,
+        1.1176,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 23,
+      "id": "south_06",
+      "position": [
+        -1.0158,
+        2.286,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 24,
+      "id": "south_07",
+      "position": [
+        -1.693,
+        1.1176,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 25,
+      "id": "south_08",
+      "position": [
+        -2.3702,
+        2.286,
+        2.8702
+      ],
+      "zone": "wall",
+      "wall": "south"
+    },
+    {
+      "channel": 26,
+      "id": "west_01",
+      "position": [
+        -2.8702,
+        1.1176,
+        2.3702
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 27,
+      "id": "west_02",
+      "position": [
+        -2.8702,
+        2.286,
+        1.693
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 28,
+      "id": "west_03",
+      "position": [
+        -2.8702,
+        1.1176,
+        1.0158
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 29,
+      "id": "west_04",
+      "position": [
+        -2.8702,
+        2.286,
+        0.3386
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 30,
+      "id": "west_05",
+      "position": [
+        -2.8702,
+        1.1176,
+        -0.3386
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 31,
+      "id": "west_06",
+      "position": [
+        -2.8702,
+        2.286,
+        -1.0158
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 32,
+      "id": "west_07",
+      "position": [
+        -2.8702,
+        1.1176,
+        -1.693
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 33,
+      "id": "west_08",
+      "position": [
+        -2.8702,
+        2.286,
+        -2.3702
+      ],
+      "zone": "wall",
+      "wall": "west"
+    },
+    {
+      "channel": 34,
+      "id": "ceiling_1_1",
+      "position": [
+        -1.9135,
+        3.3528,
+        -1.9135
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 35,
+      "id": "ceiling_1_2",
+      "position": [
+        0.0,
+        3.3528,
+        -1.9135
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 36,
+      "id": "ceiling_1_3",
+      "position": [
+        1.9135,
+        3.3528,
+        -1.9135
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 37,
+      "id": "ceiling_2_1",
+      "position": [
+        -1.9135,
+        3.3528,
+        0.0
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 38,
+      "id": "ceiling_2_2",
+      "position": [
+        0.0,
+        3.3528,
+        0.0
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 39,
+      "id": "ceiling_2_3",
+      "position": [
+        1.9135,
+        3.3528,
+        0.0
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 40,
+      "id": "ceiling_3_1",
+      "position": [
+        -1.9135,
+        3.3528,
+        1.9135
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 41,
+      "id": "ceiling_3_2",
+      "position": [
+        0.0,
+        3.3528,
+        1.9135
+      ],
+      "zone": "ceiling"
+    },
+    {
+      "channel": 42,
+      "id": "ceiling_3_3",
+      "position": [
+        1.9135,
+        3.3528,
+        1.9135
+      ],
+      "zone": "ceiling"
+    }
+  ],
+  "subwoofer": {
+    "channel": 43,
+    "crossover_hz": 120,
+    "filter_order": 2,
+    "send_gain": 1.0,
+    "keep_main_channels_full_range": true
+  }
+}

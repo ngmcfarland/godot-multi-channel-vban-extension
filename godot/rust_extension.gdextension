@@ -1,0 +1,14 @@
+[configuration]
+
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = "4.3"
+reloadable = true
+
+[libraries]
+
+macos.debug = "res://bin/macos/debug/libvban_spatial_mixer.dylib"
+macos.release = "res://bin/macos/release/libvban_spatial_mixer.dylib"
+windows.debug.x86_64 = "res://bin/windows/debug/vban_spatial_mixer.dll"
+windows.release.x86_64 = "res://bin/windows/release/vban_spatial_mixer.dll"
+linux.debug.x86_64 = "res://bin/linux/debug/libvban_spatial_mixer.so"
+linux.release.x86_64 = "res://bin/linux/release/libvban_spatial_mixer.so"
