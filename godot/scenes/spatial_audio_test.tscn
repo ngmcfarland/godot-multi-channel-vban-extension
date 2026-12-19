@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/spatial_audio_rig.gd" id="1_rig"]
+[ext_resource type="Script" path="res://scripts/spatial_speaker_array.gd" id="2_speakers"]
+[ext_resource type="Script" path="res://scripts/spatial_audio_emitter.gd" id="3_emitter"]
+[sub_resource type="SphereMesh" id="SphereMesh_emitter"]
+radius = 0.18
+height = 0.36
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emitter"]
+albedo_color = Color(0.1, 0.8, 1, 1)
+emission_enabled = true
+emission = Color(0.05, 0.35, 0.5, 1)
+
+[node name="SpatialAudioTest" type="Node3D"]
+script = ExtResource("1_rig")
+
+[node name="SpeakerArray" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_speakers")
+debug_enabled = true
+
+[node name="TestEmitter" type="Node3D" parent="."]
+position = Vector3(-1.5, 1.4, -0.5)
+script = ExtResource("3_emitter")
+test_tone_hz = 80.0
+test_tone_amplitude = 0.02
+animate_test_source = true
+orbit_radius = 2.0
+
+[node name="Mesh" type="MeshInstance3D" parent="TestEmitter"]
+mesh = SubResource("SphereMesh_emitter")
+surface_material_override/0 = SubResource("StandardMaterial3D_emitter")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 7, 10)
+rotation = Vector3(-0.5, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Status" type="Label" parent="CanvasLayer"]
+unique_name_in_owner = true
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 560.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
