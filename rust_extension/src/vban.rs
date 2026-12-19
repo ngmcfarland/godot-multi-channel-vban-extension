@@ -7,7 +7,7 @@ pub const VBAN_HEADER_SIZE: usize = 28;
 pub const MAX_VBAN_PACKET_SIZE: usize = 1_464;
 
 const SAMPLE_RATE_CODE_48_KHZ: u8 = 3;
-const PCM_INT16_FORMAT: u8 = 1;
+const PCM_INT16_FORMAT: u8 = 0x01;
 const STREAM_NAME_SIZE: usize = 16;
 
 #[derive(Debug, PartialEq, Eq)]
@@ -63,8 +63,8 @@ pub fn build_packet(
     let mut packet = Vec::with_capacity(VBAN_HEADER_SIZE + expected_samples * 2);
     packet.extend_from_slice(b"VBAN");
     packet.push(SAMPLE_RATE_CODE_48_KHZ);
-    packet.push(FRAMES_PER_PACKET as u8);
-    packet.push(CHANNEL_COUNT as u8);
+    packet.push(FRAMES_PER_PACKET as u8 - 1);
+    packet.push(CHANNEL_COUNT as u8 - 1);
     packet.push(PCM_INT16_FORMAT);
     packet.extend_from_slice(name);
     packet.resize(4 + 4 + STREAM_NAME_SIZE, 0);

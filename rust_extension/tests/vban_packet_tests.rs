@@ -13,9 +13,9 @@ fn encodes_vban_header_and_interleaved_pcm_samples() {
 
     assert_eq!(&packet[0..4], b"VBAN");
     assert_eq!(packet[4], 3, "48 kHz sample-rate code");
-    assert_eq!(packet[5], FRAMES_PER_PACKET as u8);
-    assert_eq!(packet[6], CHANNEL_COUNT as u8);
-    assert_eq!(packet[7], 1, "signed 16-bit PCM format");
+    assert_eq!(packet[5], FRAMES_PER_PACKET as u8 - 1);
+    assert_eq!(packet[6], CHANNEL_COUNT as u8 - 1);
+    assert_eq!(packet[7], 0x01, "signed 16-bit PCM format");
     assert_eq!(&packet[8..17], b"SPATIAL44");
     assert!(packet[17..24].iter().all(|byte| *byte == 0));
     assert_eq!(&packet[24..28], &0x7856_3412_u32.to_le_bytes());

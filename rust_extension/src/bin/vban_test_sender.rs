@@ -1,6 +1,5 @@
 use std::error::Error;
 use std::net::{SocketAddr, ToSocketAddrs, UdpSocket};
-use std::thread;
 use std::time::{Duration, Instant};
 
 use vban_spatial_mixer::vban::{
@@ -72,6 +71,10 @@ fn run() -> Result<(), Box<dyn Error>> {
         frame_number = next_frame_number(frame_number);
         frames_sent += FRAMES_PER_PACKET as u64;
         next_deadline += packet_interval;
+        let now = Instant::now();
+        if next_deadline <= now {
+            next_deadline = now + packet_interval;
+        }
         sleep_until(next_deadline);
     }
 
@@ -227,17 +230,8 @@ fn fill_packet_samples(options: &Options, first_frame: u64, output: &mut [i16]) 
 }
 
 fn sleep_until(deadline: Instant) {
-    loop {
-        let now = Instant::now();
-        if now >= deadline {
-            break;
-        }
-        let remaining = deadline - now;
-        if remaining > Duration::from_micros(100) {
-            thread::sleep(remaining - Duration::from_micros(50));
-        } else {
-            std::hint::spin_loop();
-        }
+    while Instant::now() < deadline {
+        std::hint::spin_loop();
     }
 }
 
