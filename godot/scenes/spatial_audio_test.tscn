@@ -15,16 +15,18 @@ emission = Color(0.05, 0.35, 0.5, 1)
 
 [node name="SpatialAudioTest" type="Node3D" unique_id=2050578498]
 script = ExtResource("1_rig")
+master_gain = 0.25
 
 [node name="SpeakerArray" type="Node3D" parent="." unique_id=2136468847]
 unique_name_in_owner = true
 script = ExtResource("2_speakers")
+neighbor_count = 5
 debug_enabled = true
 
 [node name="TestEmitter" type="Node3D" parent="." unique_id=2003028192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 script = ExtResource("3_emitter")
-test_tone_hz = 475.0
+test_tone_hz = 440.0
 test_tone_seconds = 3.0
 animate_test_source = true
 orbit_radius = 3.0
