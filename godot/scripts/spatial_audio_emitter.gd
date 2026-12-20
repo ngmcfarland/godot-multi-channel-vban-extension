@@ -57,6 +57,7 @@ func _decode_wav(stream: AudioStreamWAV) -> PackedFloat32Array:
 		and stream.format != AudioStreamWAV.FORMAT_16_BITS
 	):
 		push_error("Audio emitter '%s' supports uncompressed 8-bit or 16-bit WAV assets." % name)
+		push_error("WAV Format Detected: '%s'" % stream.format)
 		return PackedFloat32Array()
 	if stream.mix_rate <= 0:
 		push_error("Audio emitter '%s' has an invalid WAV sample rate." % name)

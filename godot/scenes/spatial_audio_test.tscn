@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://dlsqyldkcbmu5"]
 
-[ext_resource type="Script" path="res://scripts/spatial_audio_rig.gd" id="1_rig"]
-[ext_resource type="Script" path="res://scripts/spatial_speaker_array.gd" id="2_speakers"]
-[ext_resource type="Script" path="res://scripts/spatial_audio_emitter.gd" id="3_emitter"]
+[ext_resource type="Script" uid="uid://bu1cxtewlvnoq" path="res://scripts/spatial_audio_rig.gd" id="1_rig"]
+[ext_resource type="Script" uid="uid://c4u3lc57hlkwj" path="res://scripts/spatial_speaker_array.gd" id="2_speakers"]
+[ext_resource type="Script" uid="uid://cqx8oaap2l71a" path="res://scripts/spatial_audio_emitter.gd" id="3_emitter"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_emitter"]
 radius = 0.18
 height = 0.36
@@ -12,33 +13,32 @@ albedo_color = Color(0.1, 0.8, 1, 1)
 emission_enabled = true
 emission = Color(0.05, 0.35, 0.5, 1)
 
-[node name="SpatialAudioTest" type="Node3D"]
+[node name="SpatialAudioTest" type="Node3D" unique_id=2050578498]
 script = ExtResource("1_rig")
 
-[node name="SpeakerArray" type="Node3D" parent="."]
+[node name="SpeakerArray" type="Node3D" parent="." unique_id=2136468847]
 unique_name_in_owner = true
 script = ExtResource("2_speakers")
 debug_enabled = true
 
-[node name="TestEmitter" type="Node3D" parent="."]
-position = Vector3(-1.5, 1.4, -0.5)
+[node name="TestEmitter" type="Node3D" parent="." unique_id=2003028192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 script = ExtResource("3_emitter")
-test_tone_hz = 80.0
-test_tone_amplitude = 0.02
+test_tone_hz = 475.0
+test_tone_seconds = 3.0
 animate_test_source = true
-orbit_radius = 2.0
+orbit_radius = 3.0
 
-[node name="Mesh" type="MeshInstance3D" parent="TestEmitter"]
+[node name="Mesh" type="MeshInstance3D" parent="TestEmitter" unique_id=886669616]
 mesh = SubResource("SphereMesh_emitter")
 surface_material_override/0 = SubResource("StandardMaterial3D_emitter")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 7, 10)
-rotation = Vector3(-0.5, 0, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1958890155]
+transform = Transform3D(1, 0, 0, 0, 0.87758255, 0.47942555, 0, -0.47942555, 0.87758255, 0, 7, 10)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=543400657]
 
-[node name="Status" type="Label" parent="CanvasLayer"]
+[node name="Status" type="Label" parent="CanvasLayer" unique_id=1462749532]
 unique_name_in_owner = true
 offset_left = 16.0
 offset_top = 16.0
