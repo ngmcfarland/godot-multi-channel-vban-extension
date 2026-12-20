@@ -1,6 +1,6 @@
 use std::net::{ToSocketAddrs, UdpSocket};
 use std::sync::atomic::{AtomicU32, AtomicUsize, Ordering};
-use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
+use std::sync::mpsc::{self, Receiver, Sender, TryRecvError};
 use std::sync::Arc;
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
@@ -302,19 +302,9 @@ fn audio_worker(
     let mut pcm_samples = vec![0_i16; FRAMES_PER_PACKET * CHANNEL_COUNT];
 
     loop {
-        let wait = next_packet.saturating_duration_since(Instant::now());
-        if !wait.is_zero() {
-            match commands.recv_timeout(wait) {
-                Ok(command) => {
-                    if !apply_command(command, &mut mixer, &errors) {
-                        break;
-                    }
-                    voice_count.store(mixer.active_voice_count(), Ordering::Relaxed);
-                    continue;
-                }
-                Err(RecvTimeoutError::Disconnected) => break,
-                Err(RecvTimeoutError::Timeout) => {}
-            }
+        // A sleep can overshoot the 333 us VBAN packet interval on Windows.
+        while Instant::now() < next_packet {
+            std::hint::spin_loop();
         }
 
         loop {
@@ -357,10 +347,6 @@ fn audio_worker(
 
         frame_number = next_frame_number(frame_number);
         next_packet += interval;
-        let now = Instant::now();
-        if next_packet <= now {
-            next_packet = now + interval;
-        }
     }
 
     voice_count.store(0, Ordering::Relaxed);
