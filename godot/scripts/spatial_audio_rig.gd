@@ -1,7 +1,7 @@
 class_name SpatialAudioRig
 extends Node3D
 
-@export var target_ip := "192.168.1.100"
+@export var target_ip := "192.168.10.248"
 @export_range(1, 65535, 1) var target_port := 6980
 @export var stream_name := "SPATIAL44"
 @export var sample_rate := 48_000
